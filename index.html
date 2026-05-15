@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Амбулаторія «Шкрябчак»</title>
+<style>
+/* ── FONTS (embedded base64 fallbacks → system fonts gracefully) ── */
+@font-face {
+  font-family: 'Display';
+  src: local('Georgia'), local('Times New Roman');
+}
+
+:root {
+  --ink:     #1C1917;
+  --paper:   #F5F0E8;
+  --cream:   #EDE8DC;
+  --red:     #B91C1C;
+  --red2:    #991B1B;
+  --gold:    #92400E;
+  --muted:   #78716C;
+  --border:  #D6D0C4;
+  --white:   #FDFAF5;
+  --radius:  12px;
+  --shadow:  0 2px 12px rgba(28,25,23,.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-size: 16px;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, #e8dfc8 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Ccircle cx='1' cy='1' r='.5' fill='%23c4b99a' fill-opacity='.18'/%3E%3C/svg%3E");
+}
+
+/* ── HEADER ─────────────────────────────────────────────── */
+.header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky; top: 0; z-index: 200;
+  border-bottom: 3px solid var(--red);
+  letter-spacing: .01em;
+}
+
+.logo-wrap {
+  display: flex; align-items: center; gap: 14px;
+}
+
+.logo-icon {
+  width: 36px; height: 36px; flex-shrink: 0;
+}
+
+.logo-text {
+  display: flex; flex-direction: column; gap: 1px;
+}
+
+.logo-top {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: #a8a29e;
+}
+
+.logo-main {
+  font-size: 17px; font-weight: 700;
+  letter-spacing: .02em;
+  font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+.logo-main em {
+  font-style: italic; color: #f5c47b;
+}
+
+.header-nav {
+  display: flex; gap: 6px; align-items: center;
+}
+
+.btn-nav {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.14);
+  color: var(--paper);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .15s;
+  display: flex; align-items: center; gap: 6px;
+}
+.btn-nav:hover { background: rgba(255,255,255,.14); }
+
+/* ── APP CONTAINER ──────────────────────────────────────── */
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+/* ── SCREENS ─────────────────────────────────────────────── */
+.screen { display: none; }
+.screen.active {
+  display: block;
+  animation: rise .28s cubic-bezier(.22,1,.36,1);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── BACK BUTTON ─────────────────────────────────────────── */
+.btn-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: none; cursor: pointer;
+  font-family: inherit; font-size: 13px;
+  color: var(--red); font-weight: 600;
+  letter-spacing: .03em; text-transform: uppercase;
+  margin-bottom: 24px;
+  transition: gap .15s;
+}
+.btn-back:hover { gap: 10px; }
+
+/* ── SECTION HEADER ─────────────────────────────────────── */
+.section-eyebrow {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 6px;
+}
+
+.section-title {
+  font-size: 32px; font-weight: 700;
+  font-style: italic;
+  line-height: 1.15; margin-bottom: 24px;
+  color: var(--ink);
+}
+
+/* ── CARDS ───────────────────────────────────────────────── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ── CLINIC CARD (home screen) ──────────────────────────── */
+.clinic-hero {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.clinic-hero-band {
+  background: var(--ink);
+  padding: 14px 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+.clinic-hero-band .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--red); flex-shrink: 0;
+}
+
+.clinic-hero-band span {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: #a8a29e;
+}
+
+.clinic-hero-body {
+  padding: 28px 24px 24px;
+}
+
+.clinic-hero-name {
+  font-size: 36px; font-weight: 700; font-style: italic;
+  color: var(--ink); margin-bottom: 4px; line-height: 1.1;
+}
+
+.clinic-hero-sub {
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 24px; letter-spacing: .01em;
+}
+
+.btn-book {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%;
+  background: var(--red);
+  color: #fff;
+  border: none; border-radius: 10px;
+  padding: 15px 20px;
+  font-family: inherit; font-size: 15px; font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+  letter-spacing: .01em;
+}
+.btn-book:hover { background: var(--red2); }
+.btn-book:active { transform: scale(.98); }
+
+/* ── DOCTOR LIST ─────────────────────────────────────────── */
+.doctor-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background .12s;
+  font-size: 15px; font-weight: 600;
+}
+.doctor-item:last-child { border-bottom: none; }
+.doctor-item:hover { background: #faf7f2; }
+.doctor-item .arrow { color: var(--red); font-size: 18px; }
+
+/* ── CALENDAR ─────────────────────────────────────────────── */
+.cal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cal-month {
+  font-size: 17px; font-weight: 700; font-style: italic;
+}
+
+.cal-nav {
+  background: none; border: 1px solid var(--border);
+  width: 32px; height: 32px; border-radius: 8px;
+  cursor: pointer; font-size: 16px; color: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .12s;
+}
+.cal-nav:hover { background: var(--cream); }
+
+.cal-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 2px; padding: 12px 12px 16px;
+}
+
+.cal-dow {
+  text-align: center; font-size: 11px;
+  font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); padding: 4px 0 8px;
+}
+
+.cal-day {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: background .1s, color .1s;
+  position: relative;
+}
+.cal-day.empty { visibility: hidden; }
+.cal-day.past  { color: var(--border); cursor: not-allowed; pointer-events: none; }
+.cal-day.today { font-weight: 700; }
+.cal-day.today::after {
+  content: '';
+  position: absolute; bottom: 3px;
+  width: 4px; height: 4px;
+  border-radius: 50%; background: var(--red);
+}
+.cal-day.has-slots { color: var(--ink); }
+.cal-day.has-slots:hover { background: #f5e8e8; color: var(--red); }
+.cal-day.no-slots  { color: var(--border); cursor: not-allowed; }
+.cal-day.selected  {
+  background: var(--red) !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.sel-date {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 14px; font-weight: 600;
+  color: var(--ink);
+  background: #fdfaf5;
+}
+.sel-date .icon { color: var(--red); }
+
+/* ── TIME SLOTS ──────────────────────────────────────────── */
+.slot-item {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  font-size: 16px; font-weight: 600;
+  cursor: pointer;
+  transition: background .12s;
+  letter-spacing: .02em;
+}
+.slot-item:last-child { border-bottom: none; }
+.slot-item:hover:not(.booked) { background: #faf7f2; color: var(--red); }
+.slot-item.booked {
+  color: var(--border);
+  text-decoration: line-through;
+  cursor: not-allowed; font-weight: 400;
+}
+.slot-item.selected {
+  background: var(--red); color: #fff;
+}
+
+/* ── INFO STRIP ──────────────────────────────────────────── */
+.info-strip {
+  display: flex; flex-direction: column; gap: 6px;
+  margin-bottom: 20px;
+}
+.info-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; color: var(--muted);
+}
+.info-row strong { color: var(--ink); }
+.info-badge {
+  display: inline-block;
+  background: var(--red); color: #fff;
+  font-size: 11px; font-weight: 700;
+  padding: 2px 10px; border-radius: 20px;
+  letter-spacing: .04em;
+  margin-left: auto;
+}
+
+/* ── FORM ─────────────────────────────────────────────────── */
+.form-card { padding: 20px; }
+
+.field-group { margin-bottom: 16px; }
+.field-label {
+  display: block;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 6px;
+}
+.req { color: var(--red); }
+.field-input {
+  width: 100%; padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit; font-size: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: border-color .15s;
+  -webkit-appearance: none;
+}
+.field-input:focus {
+  outline: none;
+  border-color: var(--red);
+  background: var(--white);
+}
+.field-input::placeholder { color: #c4b99a; }
+
+.form-divider {
+  height: 1px; background: var(--border);
+  margin: 20px 0;
+}
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn-primary {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%;
+  background: var(--red); color: #fff;
+  border: none; border-radius: 10px;
+  padding: 15px 20px;
+  font-family: inherit; font-size: 15px; font-weight: 700;
+  cursor: pointer;
+  transition: background .15s;
+  margin-top: 16px;
+  letter-spacing: .02em;
+}
+.btn-primary:hover { background: var(--red2); }
+.btn-primary:disabled {
+  background: var(--border); color: var(--muted); cursor: not-allowed;
+}
+
+.btn-outline {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer; color: var(--ink);
+  transition: border-color .15s;
+}
+.btn-outline:hover { border-color: var(--ink); }
+
+/* ── ERROR ────────────────────────────────────────────────── */
+.form-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 13px; color: var(--red);
+  margin-top: 10px;
+}
+
+/* ── SUCCESS SCREEN ──────────────────────────────────────── */
+.success-wrap {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 12px 0 32px;
+  text-align: center;
+}
+
+.success-seal {
+  width: 88px; height: 88px;
+  border: 3px solid var(--red);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; margin-bottom: 24px;
+  color: var(--red);
+  animation: seal-pop .5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes seal-pop {
+  0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+
+.success-title {
+  font-size: 26px; font-weight: 700; font-style: italic;
+  margin-bottom: 8px;
+}
+.success-sub {
+  font-size: 14px; color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.summary-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.summary-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px;
+}
+
+.summary-line {
+  font-size: 15px; line-height: 1.9;
+  color: var(--ink); font-weight: 500;
+}
+
+.summary-actions {
+  display: flex; gap: 10px; width: 100%;
+}
+
+.btn-copy {
+  flex: 1;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 13px;
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer; color: var(--ink);
+  transition: border-color .15s;
+}
+.btn-copy:hover { border-color: var(--ink); }
+
+.btn-new {
+  flex: 1;
+  background: var(--red); color: #fff;
+  border: none; border-radius: 10px;
+  padding: 13px;
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-new:hover { background: var(--red2); }
+
+/* ── MY BOOKINGS ─────────────────────────────────────────── */
+.booking-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.booking-card-head {
+  background: var(--ink);
+  padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.booking-card-head .bch-doctor {
+  font-size: 14px; font-weight: 700;
+  font-style: italic; color: var(--paper);
+}
+
+.booking-card-head .bch-time {
+  font-size: 12px; color: #a8a29e; font-weight: 600;
+}
+
+.booking-card-body {
+  padding: 12px 16px;
+  font-size: 14px; line-height: 1.8;
+  color: var(--ink);
+}
+
+/* ── ADMIN PANEL ─────────────────────────────────────────── */
+.admin-tabs {
+  display: flex; gap: 0;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+}
+
+.admin-tab {
+  flex: 1;
+  padding: 10px;
+  background: var(--white);
+  border: none;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; color: var(--muted);
+  transition: background .12s, color .12s;
+  border-right: 1px solid var(--border);
+}
+.admin-tab:last-child { border-right: none; }
+.admin-tab.active { background: var(--ink); color: var(--paper); }
+
+.admin-section { display: none; }
+.admin-section.active { display: block; }
+
+/* Slot add form */
+.slot-add-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 12px;
+}
+
+.small-input {
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit; font-size: 14px;
+  background: var(--paper); color: var(--ink);
+  width: 100%;
+}
+.small-input:focus { outline: none; border-color: var(--red); }
+
+/* Slots table */
+.slots-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px;
+}
+.slots-table th {
+  text-align: left; padding: 8px 10px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid var(--border);
+}
+.slots-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #ede8dc;
+  color: var(--ink);
+  vertical-align: middle;
+}
+.slots-table tr:last-child td { border-bottom: none; }
+
+.status-badge {
+  display: inline-block;
+  font-size: 11px; font-weight: 700;
+  padding: 2px 9px; border-radius: 20px;
+  letter-spacing: .04em;
+}
+.status-free   { background: #dcfce7; color: #166534; }
+.status-booked { background: #fee2e2; color: #991b1b; }
+
+.btn-del {
+  background: none; border: none; cursor: pointer;
+  color: var(--muted); font-size: 16px;
+  transition: color .12s;
+}
+.btn-del:hover { color: var(--red); }
+
+/* ── LOADING & EMPTY ─────────────────────────────────────── */
+.empty-state {
+  text-align: center; padding: 48px 20px;
+  color: var(--muted); font-size: 14px;
+  font-style: italic;
+}
+
+/* ── MODAL OVERLAY ───────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(28,25,23,.55);
+  backdrop-filter: blur(4px);
+  z-index: 300;
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; animation: fade-in .18s ease; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  max-width: 380px; width: 100%;
+  box-shadow: 0 20px 60px rgba(28,25,23,.25);
+  animation: modal-rise .22s cubic-bezier(.22,1,.36,1);
+}
+@keyframes modal-rise {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-title {
+  font-size: 20px; font-weight: 700; font-style: italic;
+  margin-bottom: 8px;
+}
+.modal-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+/* ── TOAST ────────────────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: var(--paper);
+  padding: 11px 22px; border-radius: 30px;
+  font-size: 13px; font-weight: 600; letter-spacing: .02em;
+  z-index: 500;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 400px) {
+  .section-title { font-size: 26px; }
+  .clinic-hero-name { font-size: 28px; }
+  .cal-day { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo-wrap">
+    <svg class="logo-icon" viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="18" r="17" stroke="#B91C1C" stroke-width="1.5"/>
+      <path d="M18 6 L30 13 V23 L18 30 L6 23 V13 Z" fill="#B91C1C"/>
+      <path d="M18 11 L25 15.5 V22.5 L18 27 L11 22.5 V15.5 Z" fill="#1C1917"/>
+      <path d="M16 17 H20 M18 15 V21" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-top">Амбулаторія</span>
+      <span class="logo-main">«<em>Шкрябчак</em>»</span>
+    </div>
+  </div>
+  <div class="header-nav">
+    <button class="btn-nav" onclick="showScreen('s-my')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+      </svg>
+      Мої записи
+    </button>
+    <button class="btn-nav" onclick="showAdminModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+      </svg>
+      Адмін
+    </button>
+  </div>
+</header>
+
+<!-- APP -->
+<div class="app">
+
+  <!-- S1: ГОЛОВНА ─────────────────────────────────────────── -->
+  <div id="s-home" class="screen active">
+    <div style="margin-bottom:12px">
+      <div class="section-eyebrow">Запис на прийом</div>
+      <h1 class="section-title">Оберіть лікаря</h1>
+    </div>
+    <div class="clinic-hero">
+      <div class="clinic-hero-band">
+        <div class="dot"></div>
+        <span>Амбулаторія</span>
+      </div>
+      <div class="clinic-hero-body">
+        <div class="clinic-hero-name">«Шкрябчак»</div>
+        <div class="clinic-hero-sub">Медична допомога · 9:00 - 17:00</div>
+        <button class="btn-book" onclick="goToDoctors()">
+          Записатися на прийом <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: ЛІКАРІ ──────────────────────────────────────────── -->
+  <div id="s-doctors" class="screen">
+    <button class="btn-back" onclick="showScreen('s-home')">← Назад</button>
+    <div class="section-eyebrow">Амбулаторія «Шкрябчак»</div>
+    <h1 class="section-title">Лікарі</h1>
+    <div class="card" id="doctors-list"></div>
+  </div>
+
+  <!-- S3: ДАТА ────────────────────────────────────────────── -->
+  <div id="s-date" class="screen">
+    <button class="btn-back" onclick="showScreen('s-doctors')">← Назад</button>
+    <div class="section-eyebrow" id="bc-date"></div>
+    <h1 class="section-title" id="t-doctor"></h1>
+    <div class="card">
+      <div class="cal-header">
+        <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+        <span class="cal-month" id="cal-label"></span>
+        <button class="cal-nav" onclick="changeMonth(1)">›</button>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-dow">Пн</div><div class="cal-dow">Вт</div>
+        <div class="cal-dow">Ср</div><div class="cal-dow">Чт</div>
+        <div class="cal-dow">Пт</div><div class="cal-dow">Сб</div>
+        <div class="cal-dow">Нд</div>
+      </div>
+      <div id="cal-days" class="cal-grid"></div>
+      <div id="sel-date-row" class="sel-date" style="display:none">
+        <span class="icon">📅</span>
+        <span id="sel-date-text"></span>
+      </div>
+    </div>
+    <button class="btn-primary" id="btn-continue-date" onclick="goToSlots()" disabled>
+      Продовжити <span>→</span>
+    </button>
+  </div>
+
+  <!-- S4: СЛОТИ ───────────────────────────────────────────── -->
+  <div id="s-slots" class="screen">
+    <button class="btn-back" onclick="showScreen('s-date')">← Назад</button>
+    <div class="section-eyebrow" id="bc-slots"></div>
+    <h1 class="section-title" id="t-doc-slots"></h1>
+    <div class="info-strip" id="slots-info"></div>
+    <div class="card" id="slots-list"></div>
+    <button class="btn-primary" id="btn-continue-slot" onclick="goToForm()" disabled>
+      Продовжити <span>→</span>
+    </button>
+  </div>
+
+  <!-- S5: ФОРМА ───────────────────────────────────────────── -->
+  <div id="s-form" class="screen">
+    <button class="btn-back" onclick="showScreen('s-slots')">← Назад</button>
+    <div class="section-eyebrow" id="bc-form"></div>
+    <h1 class="section-title" id="t-doc-form"></h1>
+    <div class="info-strip" id="form-info"></div>
+
+    <div class="card">
+      <div class="form-card">
+        <div class="field-group">
+          <label class="field-label">Прізвище <span class="req">*</span></label>
+          <input class="field-input" id="f-last" type="text" placeholder="напр. Мірошниченко">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Ім'я <span class="req">*</span></label>
+          <input class="field-input" id="f-first" type="text" placeholder="напр. Олексій">
+        </div>
+        <div class="field-group">
+          <label class="field-label">По-батькові</label>
+          <input class="field-input" id="f-mid" type="text" placeholder="напр. Іванович">
+        </div>
+        <div class="form-divider"></div>
+        <div class="field-group">
+          <label class="field-label">Дата народження <span class="req">*</span></label>
+          <input class="field-input" id="f-birth" type="text" placeholder="26.09.1994">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Військова частина <span class="req">*</span></label>
+          <input class="field-input" id="f-unit" type="text" placeholder="напр. А5102">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Звання <span class="req">*</span></label>
+          <select class="field-input" id="f-rank">
+            <option value="">Оберіть звання...</option>
+            <option>Солдат</option><option>Молодший сержант</option>
+            <option>Сержант</option><option>Старший сержант</option>
+            <option>Головний сержант</option><option>Штаб-сержант</option>
+            <option>Майстер-сержант</option><option>Молодший лейтенант</option>
+            <option>Лейтенант</option><option>Старший лейтенант</option>
+            <option>Капітан</option><option>Майор</option>
+            <option>Підполковник</option><option>Полковник</option>
+            <option>Цивільний персонал</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Підрозділ, який направив <span class="req">*</span></label>
+          <input class="field-input" id="f-dept" type="text" placeholder="напр. Перша медична рота">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Номер телефону <span class="req">*</span></label>
+          <input class="field-input" id="f-phone" type="tel" placeholder="067 123 45 67">
+        </div>
+      </div>
+    </div>
+    <div id="form-error" class="form-error" style="display:none"></div>
+    <button class="btn-primary" id="btn-confirm" onclick="submitBooking()">
+      Підтвердити запис <span>✓</span>
+    </button>
+  </div>
+
+  <!-- S6: УСПІХ ───────────────────────────────────────────── -->
+  <div id="s-success" class="screen">
+    <div class="success-wrap">
+      <div class="success-seal">✓</div>
+      <h2 class="success-title">Запис підтверджено!</h2>
+      <p class="success-sub">Збережіть або скопіюйте підтвердження</p>
+      <div class="summary-block">
+        <div class="summary-label">Підтвердження запису</div>
+        <div class="summary-line" id="summary-text"></div>
+      </div>
+      <div class="summary-actions">
+        <button class="btn-copy" id="btn-copy" onclick="copySummary()">Копіювати</button>
+        <button class="btn-new" onclick="startOver()">Новий запис</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S7: МОЇ ЗАПИСИ ──────────────────────────────────────── -->
+  <div id="s-my" class="screen">
+    <button class="btn-back" onclick="showScreen('s-home')">← Назад</button>
+    <div class="section-eyebrow">Пошук за телефоном</div>
+    <h1 class="section-title">Мої записи</h1>
+    <div style="display:flex;gap:10px;margin-bottom:20px">
+      <input class="field-input" id="my-phone" type="tel"
+             placeholder="067 123 45 67" style="flex:1">
+      <button class="btn-outline" onclick="loadMyBookings()">Знайти</button>
+    </div>
+    <div id="my-list"></div>
+  </div>
+
+  <!-- S8: АДМІН ───────────────────────────────────────────── -->
+  <div id="s-admin" class="screen">
+    <button class="btn-back" onclick="showScreen('s-home')">← Назад</button>
+    <div class="section-eyebrow">Панель керування</div>
+    <h1 class="section-title">Адміністратор</h1>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('tab-add')">Додати слоти</button>
+      <button class="admin-tab" onclick="switchAdminTab('tab-view')">Перегляд записів</button>
+      <button class="admin-tab" onclick="switchAdminTab('tab-slots')">Розклад</button>
+    </div>
+
+    <!-- TAB: Додати слоти -->
+    <div id="tab-add" class="admin-section active">
+      <div class="card" style="padding:20px">
+        <div class="slot-add-grid">
+          <div class="field-group">
+            <label class="field-label">Лікар</label>
+            <select class="small-input" id="a-doctor">
+              <option>Терапевт</option>
+              <option>Невролог</option>
+              <option>Кардіолог</option>
+              <option>Хірург</option>
+              <option>Травматолог</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Дата (ДД.ММ.РРРР)</label>
+            <input class="small-input" id="a-date" type="text" placeholder="13.05.2026">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Час початку</label>
+            <input class="small-input" id="a-start" type="text" placeholder="09:00">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Час кінця</label>
+            <input class="small-input" id="a-end" type="text" placeholder="09:15">
+          </div>
+        </div>
+        <button class="btn-book" onclick="addSlot()">Додати слот +</button>
+
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+          <div class="field-label" style="margin-bottom:10px">Масове додавання</div>
+          <div class="slot-add-grid" style="grid-template-columns:1fr 1fr 1fr">
+            <div class="field-group">
+              <label class="field-label" style="font-size:10px">З</label>
+              <input class="small-input" id="b-from" type="text" placeholder="09:00">
+            </div>
+            <div class="field-group">
+              <label class="field-label" style="font-size:10px">До</label>
+              <input class="small-input" id="b-to" type="text" placeholder="12:00">
+            </div>
+            <div class="field-group">
+              <label class="field-label" style="font-size:10px">Інтервал (хв)</label>
+              <input class="small-input" id="b-interval" type="number" value="15" min="5" max="60">
+            </div>
+          </div>
+          <button class="btn-book" style="background:var(--gold);margin-top:4px" onclick="addBulkSlots()">
+            Додати всі слоти →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Перегляд записів -->
+    <div id="tab-view" class="admin-section">
+      <div style="display:flex;gap:10px;margin-bottom:16px">
+        <input class="small-input" id="admin-filter-doc" placeholder="Фільтр за лікарем" style="flex:1">
+        <button class="btn-outline" onclick="renderAdminBookings()">Оновити</button>
+      </div>
+      <div id="admin-bookings-list"></div>
+    </div>
+
+    <!-- TAB: Розклад -->
+    <div id="tab-slots" class="admin-section">
+      <div style="display:flex;gap:10px;margin-bottom:16px">
+        <input class="small-input" id="admin-filter-slots" placeholder="Фільтр за лікарем/датою" style="flex:1">
+        <button class="btn-outline" onclick="renderAdminSlots()">Оновити</button>
+      </div>
+      <button class="btn-outline" onclick="clearOldSlots()"
+              style="margin-bottom:16px;color:var(--red);border-color:var(--red)">
+        Видалити минулі слоти
+      </button>
+      <div class="card" style="overflow-x:auto">
+        <table class="slots-table" id="admin-slots-table">
+          <thead>
+            <tr>
+              <th>Лікар</th><th>Дата</th><th>Час</th><th>Статус</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="admin-slots-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.app -->
+
+<!-- ADMIN PASSWORD MODAL -->
+<div class="modal-overlay" id="admin-modal">
+  <div class="modal">
+    <div class="modal-title">Вхід в адмін-панель</div>
+    <div class="modal-sub">Введіть пароль для доступу</div>
+    <input class="field-input" id="admin-pass" type="password"
+           placeholder="Пароль" onkeydown="if(event.key==='Enter')checkAdminPass()">
+    <div id="admin-pass-err" class="form-error" style="display:none">Невірний пароль</div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeAdminModal()" style="flex:1">Скасувати</button>
+      <button class="btn-new" onclick="checkAdminPass()" style="flex:1">Увійти</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// STORAGE — всі дані в localStorage
+// ═══════════════════════════════════════════════════════════════
+const ADMIN_PASSWORD = 'admin123'; // змініть за потреби
+
+function load(key, def) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? def; }
+  catch { return def; }
+}
+function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+function getSlots()    { return load('shkrybchak_slots', []); }
+function saveSlots(v)  { save('shkrybchak_slots', v); }
+function getBooks()    { return load('shkrybchak_books', []); }
+function saveBooks(v)  { save('shkrybchak_books', v); }
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+const S = {
+  doctor: null,
+  date: null,
+  slot: null,
+  calYear: new Date().getFullYear(),
+  calMonth: new Date().getMonth(),
+  availDays: new Set(),
+  summaryText: '',
+};
+
+const MONTHS = ['Січень','Лютий','Березень','Квітень','Травень','Червень',
+                'Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+const DAY_NAMES = ['Неділя','Понеділок','Вівторок','Середа','Четвер','П\'ятниця','Субота'];
+
+// ═══════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HOME → DOCTORS
+// ═══════════════════════════════════════════════════════════════
+function goToDoctors() {
+  const slots = getSlots();
+  const doctors = [...new Set(slots.map(s => s.doctor))].sort();
+  const list = document.getElementById('doctors-list');
+
+  if (!doctors.length) {
+    list.innerHTML = '<div class="empty-state">Немає доступних лікарів.<br>Адміністратор має додати розклад.</div>';
+  } else {
+    list.innerHTML = '';
+    doctors.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'doctor-item';
+      el.innerHTML = `<span>${d}</span><span class="arrow">→</span>`;
+      el.onclick = () => selectDoctor(d);
+      list.appendChild(el);
+    });
+  }
+  showScreen('s-doctors');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DOCTOR → CALENDAR
+// ═══════════════════════════════════════════════════════════════
+function selectDoctor(name) {
+  S.doctor = name;
+  S.date = null; S.slot = null;
+  document.getElementById('bc-date').textContent = 'Амбулаторія «Шкрябчак»';
+  document.getElementById('t-doctor').textContent = name;
+  document.getElementById('btn-continue-date').disabled = true;
+  document.getElementById('sel-date-row').style.display = 'none';
+  buildAvailDays();
+  renderCalendar();
+  showScreen('s-date');
+}
+
+function buildAvailDays() {
+  const slots = getSlots();
+  S.availDays.clear();
+  slots.forEach(s => {
+    if (s.doctor === S.doctor && s.status === 'free') S.availDays.add(s.date);
+  });
+}
+
+function renderCalendar() {
+  document.getElementById('cal-label').textContent =
+    `${MONTHS[S.calMonth]} ${S.calYear}`;
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const first = new Date(S.calYear, S.calMonth, 1);
+  const last  = new Date(S.calYear, S.calMonth+1, 0);
+  let dow = first.getDay() - 1; if (dow < 0) dow = 6;
+
+  const grid = document.getElementById('cal-days');
+  grid.innerHTML = '';
+
+  for (let i = 0; i < dow; i++) {
+    const e = document.createElement('div'); e.className = 'cal-day empty'; grid.appendChild(e);
+  }
+
+  for (let d = 1; d <= last.getDate(); d++) {
+    const dt = new Date(S.calYear, S.calMonth, d); dt.setHours(0,0,0,0);
+    const ds = fmtDate(d, S.calMonth+1, S.calYear);
+    const el = document.createElement('div');
+    el.className = 'cal-day';
+    el.textContent = d;
+
+    if (dt < today) {
+      el.classList.add('past');
+    } else {
+      if (S.availDays.has(ds)) {
+        el.classList.add('has-slots');
+        el.onclick = () => pickDate(ds);
+      } else {
+        el.classList.add('no-slots');
+      }
+      if (ds === S.date) el.classList.add('selected');
+    }
+    if (dt.getTime() === today.getTime()) el.classList.add('today');
+    grid.appendChild(el);
+  }
+}
+
+function pickDate(ds) {
+  S.date = ds; S.slot = null;
+  renderCalendar();
+  const row = document.getElementById('sel-date-row');
+  document.getElementById('sel-date-text').textContent = `${dayName(ds)}, ${ds}`;
+  row.style.display = 'flex';
+  document.getElementById('btn-continue-date').disabled = false;
+}
+
+function changeMonth(d) {
+  S.calMonth += d;
+  if (S.calMonth < 0)  { S.calMonth = 11; S.calYear--; }
+  if (S.calMonth > 11) { S.calMonth = 0;  S.calYear++; }
+  S.date = null;
+  document.getElementById('btn-continue-date').disabled = true;
+  document.getElementById('sel-date-row').style.display = 'none';
+  buildAvailDays();
+  renderCalendar();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DATE → SLOTS
+// ═══════════════════════════════════════════════════════════════
+function goToSlots() {
+  document.getElementById('bc-slots').textContent = 'Амбулаторія «Шкрябчак»';
+  document.getElementById('t-doc-slots').textContent = S.doctor;
+  document.getElementById('slots-info').innerHTML = `
+    <div class="info-row">📅 <strong>${dayName(S.date)}, ${S.date}</strong></div>`;
+  document.getElementById('btn-continue-slot').disabled = true;
+
+  const all = getSlots();
+  const slots = all.filter(s => s.doctor === S.doctor && s.date === S.date)
+                   .sort((a,b) => a.start.localeCompare(b.start));
+
+  const list = document.getElementById('slots-list');
+  if (!slots.length) {
+    list.innerHTML = '<div class="empty-state">Немає слотів на цей день.</div>';
+  } else {
+    list.innerHTML = '';
+    slots.forEach(slot => {
+      const el = document.createElement('div');
+      el.className = 'slot-item' + (slot.status === 'booked' ? ' booked' : '');
+      el.textContent = `${slot.start}–${slot.end}`;
+      if (slot.status !== 'booked') el.onclick = () => pickSlot(slot, el);
+      list.appendChild(el);
+    });
+  }
+  showScreen('s-slots');
+}
+
+function pickSlot(slot, el) {
+  document.querySelectorAll('.slot-item').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  S.slot = slot;
+  document.getElementById('btn-continue-slot').disabled = false;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SLOTS → FORM
+// ═══════════════════════════════════════════════════════════════
+function goToForm() {
+  document.getElementById('bc-form').textContent = 'Амбулаторія «Шкрябчак»';
+  document.getElementById('t-doc-form').textContent = S.doctor;
+  document.getElementById('form-info').innerHTML = `
+    <div class="info-row">📅 <strong>${dayName(S.date)}, ${S.date}</strong></div>
+    <div class="info-row">
+      🕐 <strong>${S.slot.start}–${S.slot.end}</strong>
+      <span class="info-badge">15 хв</span>
+    </div>`;
+  document.getElementById('form-error').style.display = 'none';
+  showScreen('s-form');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SUBMIT BOOKING
+// ═══════════════════════════════════════════════════════════════
+function submitBooking() {
+  const v  = id => document.getElementById(id).value.trim();
+  const last  = v('f-last'), first = v('f-first'), mid   = v('f-mid'),
+        birth = v('f-birth'), unit  = v('f-unit'), rank  = v('f-rank'),
+        dept  = v('f-dept'), phone = v('f-phone');
+  const err = document.getElementById('form-error');
+
+  if (!last||!first||!birth||!unit||!rank||!dept||!phone) {
+    err.textContent = 'Заповніть усі обов\'язкові поля (*)';
+    err.style.display = 'block'; return;
+  }
+
+  // Позначити слот зайнятим
+  const slots = getSlots();
+  const idx = slots.findIndex(s => s.id === S.slot.id);
+  if (idx === -1 || slots[idx].status === 'booked') {
+    err.textContent = 'Цей час вже зайнятий. Поверніться і оберіть інший.';
+    err.style.display = 'block'; return;
+  }
+  slots[idx].status = 'booked';
+  saveSlots(slots);
+
+  // Зберегти запис
+  const books = getBooks();
+  const record = {
+    id: Date.now(),
+    clinic: 'Шкрябчак',
+    doctor: S.doctor,
+    date: S.date,
+    start: S.slot.start,
+    end: S.slot.end,
+    lastName: last, firstName: first, middleName: mid,
+    birthDate: birth, unit, rank, department: dept, phone,
+    createdAt: new Date().toLocaleString('uk-UA'),
+  };
+  books.push(record);
+  saveBooks(books);
+
+  // Сформувати звіт
+  S.summaryText = [
+    `Амбулаторія Шкрябчак`,
+    S.doctor,
+    `${dayName(S.date)}, ${S.date}`,
+    `${S.slot.start}–${S.slot.end}`,
+    `${last} ${first} ${mid}`.trim(),
+    phone,
+  ].join('\n');
+
+  document.getElementById('summary-text').innerHTML =
+    S.summaryText.split('\n').join('<br>');
+
+  showScreen('s-success');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// COPY & RESET
+// ═══════════════════════════════════════════════════════════════
+function copySummary() {
+  navigator.clipboard.writeText(S.summaryText).catch(() => {
+    const t = document.createElement('textarea');
+    t.value = S.summaryText;
+    document.body.appendChild(t); t.select();
+    document.execCommand('copy'); document.body.removeChild(t);
+  });
+  showToast('Скопійовано ✓');
+}
+
+function startOver() {
+  S.doctor = S.date = S.slot = null;
+  ['f-last','f-first','f-mid','f-birth','f-unit','f-dept','f-phone']
+    .forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-rank').selectedIndex = 0;
+  showScreen('s-home');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MY BOOKINGS
+// ═══════════════════════════════════════════════════════════════
+function loadMyBookings() {
+  const phone = document.getElementById('my-phone').value.trim();
+  const list  = document.getElementById('my-list');
+  if (!phone) { list.innerHTML = '<div class="empty-state">Введіть номер телефону.</div>'; return; }
+
+  const books = getBooks().filter(b => b.phone === phone)
+                          .sort((a,b) => b.id - a.id);
+  if (!books.length) {
+    list.innerHTML = '<div class="empty-state">Записів не знайдено.</div>'; return;
+  }
+  list.innerHTML = '';
+  books.forEach(b => {
+    const el = document.createElement('div');
+    el.className = 'booking-card';
+    el.innerHTML = `
+      <div class="booking-card-head">
+        <span class="bch-doctor">${b.doctor}</span>
+        <span class="bch-time">${b.start}–${b.end}</span>
+      </div>
+      <div class="booking-card-body">
+        ${dayName(b.date)}, ${b.date}<br>
+        ${b.lastName} ${b.firstName} ${b.middleName || ''}<br>
+        <span style="color:var(--muted)">${b.unit} · ${b.rank}</span>
+      </div>`;
+    list.appendChild(el);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════════════════════════════════
+function showAdminModal() {
+  document.getElementById('admin-modal').classList.add('open');
+  document.getElementById('admin-pass').value = '';
+  document.getElementById('admin-pass-err').style.display = 'none';
+  setTimeout(() => document.getElementById('admin-pass').focus(), 100);
+}
+function closeAdminModal() {
+  document.getElementById('admin-modal').classList.remove('open');
+}
+function checkAdminPass() {
+  const pass = document.getElementById('admin-pass').value;
+  if (pass === ADMIN_PASSWORD) {
+    closeAdminModal();
+    switchAdminTab('tab-add');
+    renderAdminBookings();
+    renderAdminSlots();
+    showScreen('s-admin');
+  } else {
+    document.getElementById('admin-pass-err').style.display = 'block';
+  }
+}
+
+function switchAdminTab(id) {
+  document.querySelectorAll('.admin-tab').forEach((t,i) => {
+    const ids = ['tab-add','tab-view','tab-slots'];
+    t.classList.toggle('active', ids[i] === id);
+  });
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ADD SINGLE SLOT
+function addSlot() {
+  const doctor = document.getElementById('a-doctor').value;
+  const date   = document.getElementById('a-date').value.trim();
+  const start  = document.getElementById('a-start').value.trim();
+  const end    = document.getElementById('a-end').value.trim();
+
+  if (!date || !start || !end) { showToast('Заповніть усі поля'); return; }
+  if (!/^\d{2}\.\d{2}\.\d{4}$/.test(date)) { showToast('Дата: ДД.ММ.РРРР'); return; }
+
+  const slots = getSlots();
+  // Перевірити дублікат
+  if (slots.find(s => s.doctor===doctor && s.date===date && s.start===start)) {
+    showToast('Такий слот вже існує'); return;
+  }
+  slots.push({ id: Date.now() + Math.random(), doctor, date, start, end, status: 'free' });
+  saveSlots(slots);
+  showToast('Слот додано ✓');
+  renderAdminSlots();
+}
+
+// ADD BULK SLOTS
+function addBulkSlots() {
+  const doctor   = document.getElementById('a-doctor').value;
+  const date     = document.getElementById('a-date').value.trim();
+  const from     = document.getElementById('b-from').value.trim();
+  const to       = document.getElementById('b-to').value.trim();
+  const interval = parseInt(document.getElementById('b-interval').value) || 15;
+
+  if (!date || !from || !to) { showToast('Заповніть дату і час'); return; }
+
+  const [fh, fm] = from.split(':').map(Number);
+  const [th, tm] = to.split(':').map(Number);
+  let cur = fh * 60 + fm;
+  const end = th * 60 + tm;
+
+  const slots = getSlots();
+  let added = 0;
+  while (cur + interval <= end) {
+    const s = minToTime(cur);
+    const e = minToTime(cur + interval);
+    if (!slots.find(x => x.doctor===doctor && x.date===date && x.start===s)) {
+      slots.push({ id: Date.now() + Math.random() + added, doctor, date, start: s, end: e, status: 'free' });
+      added++;
+    }
+    cur += interval;
+  }
+  saveSlots(slots);
+  showToast(`Додано ${added} слотів ✓`);
+  renderAdminSlots();
+}
+
+// VIEW BOOKINGS
+function renderAdminBookings() {
+  const filter = document.getElementById('admin-filter-doc').value.toLowerCase();
+  let books = getBooks().sort((a,b) => b.id - a.id);
+  if (filter) books = books.filter(b =>
+    b.doctor.toLowerCase().includes(filter) ||
+    b.lastName.toLowerCase().includes(filter));
+
+  const list = document.getElementById('admin-bookings-list');
+  if (!books.length) {
+    list.innerHTML = '<div class="empty-state">Записів немає.</div>'; return;
+  }
+  list.innerHTML = '';
+  books.forEach(b => {
+    const el = document.createElement('div');
+    el.className = 'booking-card';
+    el.innerHTML = `
+      <div class="booking-card-head">
+        <span class="bch-doctor">${b.doctor}</span>
+        <span class="bch-time">${b.date} ${b.start}–${b.end}</span>
+      </div>
+      <div class="booking-card-body">
+        <strong>${b.lastName} ${b.firstName} ${b.middleName || ''}</strong><br>
+        ${b.unit} · ${b.rank} · ${b.department}<br>
+        <span style="color:var(--muted)">${b.phone} · Нар: ${b.birthDate}</span><br>
+        <span style="color:var(--muted);font-size:12px">Записано: ${b.createdAt}</span>
+      </div>`;
+    list.appendChild(el);
+  });
+}
+
+// VIEW SLOTS
+function renderAdminSlots() {
+  const filter = document.getElementById('admin-filter-slots').value.toLowerCase();
+  let slots = getSlots().sort((a,b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+  if (filter) slots = slots.filter(s =>
+    s.doctor.toLowerCase().includes(filter) || s.date.includes(filter));
+
+  const tbody = document.getElementById('admin-slots-body');
+  tbody.innerHTML = '';
+  if (!slots.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--muted)">Немає слотів</td></tr>';
+    return;
+  }
+  slots.forEach(s => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${s.doctor}</td>
+      <td>${s.date}</td>
+      <td>${s.start}–${s.end}</td>
+      <td><span class="status-badge ${s.status==='free'?'status-free':'status-booked'}">
+        ${s.status==='free'?'Вільно':'Зайнято'}</span></td>
+      <td><button class="btn-del" onclick="deleteSlot('${s.id}')" title="Видалити">×</button></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function deleteSlot(id) {
+  const slots = getSlots().filter(s => String(s.id) !== String(id));
+  saveSlots(slots);
+  renderAdminSlots();
+  showToast('Слот видалено');
+}
+
+function clearOldSlots() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const slots = getSlots().filter(s => {
+    const [d,m,y] = s.date.split('.');
+    return new Date(y,m-1,d) >= today;
+  });
+  saveSlots(slots);
+  renderAdminSlots();
+  showToast('Минулі слоти видалено');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════════════════
+function fmtDate(d,m,y) {
+  return `${String(d).padStart(2,'0')}.${String(m).padStart(2,'0')}.${y}`;
+}
+function dayName(ds) {
+  const [d,m,y] = ds.split('.');
+  return DAY_NAMES[new Date(y,m-1,d).getDay()];
+}
+function minToTime(min) {
+  return `${String(Math.floor(min/60)).padStart(2,'0')}:${String(min%60).padStart(2,'0')}`;
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DEMO DATA (якщо база порожня)
+// ═══════════════════════════════════════════════════════════════
+(function seedIfEmpty() {
+  if (getSlots().length > 0) return;
+  const today = new Date();
+  const slots = [];
+  const doctors = ['Терапевт','Хірург','Травматолог','Невролог'];
+  doctors.forEach(doc => {
+    for (let dayOffset = 1; dayOffset <= 7; dayOffset++) {
+      const d = new Date(today);
+      d.setDate(today.getDate() + dayOffset);
+      if (d.getDay() === 0 || d.getDay() === 6) continue; // без вихідних
+      const ds = fmtDate(d.getDate(), d.getMonth()+1, d.getFullYear());
+      for (let min = 9*60; min < 12*60; min += 15) {
+        slots.push({
+          id: `seed-${doc}-${ds}-${min}`,
+          doctor: doc, date: ds,
+          start: minToTime(min), end: minToTime(min+15),
+          status: 'free',
+        });
+      }
+    }
+  });
+  saveSlots(slots);
+})();
+</script>
+</body>
+</html>
